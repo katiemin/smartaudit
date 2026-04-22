@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.egg
+.venv/
+venv/
+dist/
+build/
+
+# macOS
+.DS_Store
+
+# Environment
+.env
+.env.local
+
+# Tool output
+audit-output/
+
+# Claude Code
+.claude/settings.local.json
+
+# pytest
+.pytest_cache/
+
+# Editor
+.vscode/
+.idea/
