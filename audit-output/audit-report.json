@@ -1,0 +1,266 @@
+{
+  "scan_id": "69cfbe41ae24",
+  "timestamp": "2026-04-22T01:25:46.927224+00:00",
+  "target": "tests/fixtures/vulnerable/Reentrancy.sol",
+  "summary": {
+    "total_findings": 1,
+    "confirmed": 0,
+    "llm_confirmed": 0,
+    "suppressed_fp": 0,
+    "unanalyzed": 0,
+    "by_severity": {
+      "CRITICAL": 0,
+      "HIGH": 1,
+      "MEDIUM": 0,
+      "LOW": 0,
+      "INFO": 0
+    }
+  },
+  "tool_versions": {
+    "slither": "0.11.4",
+    "echidna": "Echidna 2.3.2",
+    "foundry": "forge Version: 1.5.1-stable"
+  },
+  "findings": [
+    {
+      "id": "50f497cc70d0333c",
+      "title": "Reentrancy (ETH)",
+      "detector": "reentrancy-eth",
+      "severity": "HIGH",
+      "confidence": "LIKELY",
+      "source": "SLITHER",
+      "location": {
+        "contract": "Reentrancy",
+        "function": "withdraw",
+        "line_start": 6,
+        "line_end": 12,
+        "source_snippet": "    mapping(address => uint256) public balances;\n    function deposit() external payable { balances[msg.sender] += msg.value; }\n    function withdraw() external {\n        uint256 amount = balances[msg.sender];\n        require(amount > 0);\n        (bool ok,) = msg.sender.call{value: amount}(\"\"); // vulnerable\n        require(ok);\n        balances[msg.sender] = 0; // state update AFTER external call\n    }\n}"
+      },
+      "description": "",
+      "exploit_narrative": null,
+      "remediation": null,
+      "corroborated_by": [],
+      "counter_example": null,
+      "raw_slither": {
+        "elements": [
+          {
+            "type": "function",
+            "name": "withdraw",
+            "source_mapping": {
+              "start": 210,
+              "length": 274,
+              "filename_relative": "tests/fixtures/vulnerable/Reentrancy.sol",
+              "filename_absolute": "/Users/katiesworkcomputer/smartaudit/tests/fixtures/vulnerable/Reentrancy.sol",
+              "filename_short": "tests/fixtures/vulnerable/Reentrancy.sol",
+              "is_dependency": false,
+              "lines": [
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12
+              ],
+              "starting_column": 5,
+              "ending_column": 6
+            },
+            "type_specific_fields": {
+              "parent": {
+                "type": "contract",
+                "name": "Reentrancy",
+                "source_mapping": {
+                  "start": 56,
+                  "length": 430,
+                  "filename_relative": "tests/fixtures/vulnerable/Reentrancy.sol",
+                  "filename_absolute": "/Users/katiesworkcomputer/smartaudit/tests/fixtures/vulnerable/Reentrancy.sol",
+                  "filename_short": "tests/fixtures/vulnerable/Reentrancy.sol",
+                  "is_dependency": false,
+                  "lines": [
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                    8,
+                    9,
+                    10,
+                    11,
+                    12,
+                    13
+                  ],
+                  "starting_column": 1,
+                  "ending_column": 2
+                }
+              },
+              "signature": "withdraw()"
+            }
+          },
+          {
+            "type": "node",
+            "name": "(ok,None) = msg.sender.call{value: amount}()",
+            "source_mapping": {
+              "start": 325,
+              "length": 47,
+              "filename_relative": "tests/fixtures/vulnerable/Reentrancy.sol",
+              "filename_absolute": "/Users/katiesworkcomputer/smartaudit/tests/fixtures/vulnerable/Reentrancy.sol",
+              "filename_short": "tests/fixtures/vulnerable/Reentrancy.sol",
+              "is_dependency": false,
+              "lines": [
+                9
+              ],
+              "starting_column": 9,
+              "ending_column": 56
+            },
+            "type_specific_fields": {
+              "parent": {
+                "type": "function",
+                "name": "withdraw",
+                "source_mapping": {
+                  "start": 210,
+                  "length": 274,
+                  "filename_relative": "tests/fixtures/vulnerable/Reentrancy.sol",
+                  "filename_absolute": "/Users/katiesworkcomputer/smartaudit/tests/fixtures/vulnerable/Reentrancy.sol",
+                  "filename_short": "tests/fixtures/vulnerable/Reentrancy.sol",
+                  "is_dependency": false,
+                  "lines": [
+                    6,
+                    7,
+                    8,
+                    9,
+                    10,
+                    11,
+                    12
+                  ],
+                  "starting_column": 5,
+                  "ending_column": 6
+                },
+                "type_specific_fields": {
+                  "parent": {
+                    "type": "contract",
+                    "name": "Reentrancy",
+                    "source_mapping": {
+                      "start": 56,
+                      "length": 430,
+                      "filename_relative": "tests/fixtures/vulnerable/Reentrancy.sol",
+                      "filename_absolute": "/Users/katiesworkcomputer/smartaudit/tests/fixtures/vulnerable/Reentrancy.sol",
+                      "filename_short": "tests/fixtures/vulnerable/Reentrancy.sol",
+                      "is_dependency": false,
+                      "lines": [
+                        3,
+                        4,
+                        5,
+                        6,
+                        7,
+                        8,
+                        9,
+                        10,
+                        11,
+                        12,
+                        13
+                      ],
+                      "starting_column": 1,
+                      "ending_column": 2
+                    }
+                  },
+                  "signature": "withdraw()"
+                }
+              }
+            },
+            "additional_fields": {
+              "underlying_type": "external_calls"
+            }
+          },
+          {
+            "type": "node",
+            "name": "balances[msg.sender] = 0",
+            "source_mapping": {
+              "start": 417,
+              "length": 24,
+              "filename_relative": "tests/fixtures/vulnerable/Reentrancy.sol",
+              "filename_absolute": "/Users/katiesworkcomputer/smartaudit/tests/fixtures/vulnerable/Reentrancy.sol",
+              "filename_short": "tests/fixtures/vulnerable/Reentrancy.sol",
+              "is_dependency": false,
+              "lines": [
+                11
+              ],
+              "starting_column": 9,
+              "ending_column": 33
+            },
+            "type_specific_fields": {
+              "parent": {
+                "type": "function",
+                "name": "withdraw",
+                "source_mapping": {
+                  "start": 210,
+                  "length": 274,
+                  "filename_relative": "tests/fixtures/vulnerable/Reentrancy.sol",
+                  "filename_absolute": "/Users/katiesworkcomputer/smartaudit/tests/fixtures/vulnerable/Reentrancy.sol",
+                  "filename_short": "tests/fixtures/vulnerable/Reentrancy.sol",
+                  "is_dependency": false,
+                  "lines": [
+                    6,
+                    7,
+                    8,
+                    9,
+                    10,
+                    11,
+                    12
+                  ],
+                  "starting_column": 5,
+                  "ending_column": 6
+                },
+                "type_specific_fields": {
+                  "parent": {
+                    "type": "contract",
+                    "name": "Reentrancy",
+                    "source_mapping": {
+                      "start": 56,
+                      "length": 430,
+                      "filename_relative": "tests/fixtures/vulnerable/Reentrancy.sol",
+                      "filename_absolute": "/Users/katiesworkcomputer/smartaudit/tests/fixtures/vulnerable/Reentrancy.sol",
+                      "filename_short": "tests/fixtures/vulnerable/Reentrancy.sol",
+                      "is_dependency": false,
+                      "lines": [
+                        3,
+                        4,
+                        5,
+                        6,
+                        7,
+                        8,
+                        9,
+                        10,
+                        11,
+                        12,
+                        13
+                      ],
+                      "starting_column": 1,
+                      "ending_column": 2
+                    }
+                  },
+                  "signature": "withdraw()"
+                }
+              }
+            },
+            "additional_fields": {
+              "underlying_type": "variables_written",
+              "variable_name": "balances"
+            }
+          }
+        ],
+        "description": "Reentrancy in Reentrancy.withdraw() (tests/fixtures/vulnerable/Reentrancy.sol#6-12):\n\tExternal calls:\n\t- (ok,None) = msg.sender.call{value: amount}() (tests/fixtures/vulnerable/Reentrancy.sol#9)\n\tState variables written after the call(s):\n\t- balances[msg.sender] = 0 (tests/fixtures/vulnerable/Reentrancy.sol#11)\n\tReentrancy.balances (tests/fixtures/vulnerable/Reentrancy.sol#4) can be used in cross function reentrancies:\n\t- Reentrancy.balances (tests/fixtures/vulnerable/Reentrancy.sol#4)\n\t- Reentrancy.deposit() (tests/fixtures/vulnerable/Reentrancy.sol#5)\n\t- Reentrancy.withdraw() (tests/fixtures/vulnerable/Reentrancy.sol#6-12)\n",
+        "markdown": "Reentrancy in [Reentrancy.withdraw()](tests/fixtures/vulnerable/Reentrancy.sol#L6-L12):\n\tExternal calls:\n\t- [(ok,None) = msg.sender.call{value: amount}()](tests/fixtures/vulnerable/Reentrancy.sol#L9)\n\tState variables written after the call(s):\n\t- [balances[msg.sender] = 0](tests/fixtures/vulnerable/Reentrancy.sol#L11)\n\t[Reentrancy.balances](tests/fixtures/vulnerable/Reentrancy.sol#L4) can be used in cross function reentrancies:\n\t- [Reentrancy.balances](tests/fixtures/vulnerable/Reentrancy.sol#L4)\n\t- [Reentrancy.deposit()](tests/fixtures/vulnerable/Reentrancy.sol#L5)\n\t- [Reentrancy.withdraw()](tests/fixtures/vulnerable/Reentrancy.sol#L6-L12)\n",
+        "first_markdown_element": "tests/fixtures/vulnerable/Reentrancy.sol#L6-L12",
+        "id": "f6805f748007d07870e810a83eb10a22eb5541ac5580671901c066bba1b51d46",
+        "check": "reentrancy-eth",
+        "impact": "High",
+        "confidence": "Medium"
+      },
+      "suppressed": false,
+      "suppression_reason": null
+    }
+  ],
+  "suppressed": [],
+  "duration_seconds": 0.54,
+  "llm_calls_made": 0
+}

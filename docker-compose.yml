@@ -1,0 +1,10 @@
+version: '3.8'
+services:
+  smartaudit:
+    build: .
+    volumes:
+      - ./contracts:/contracts:ro
+      - ./audit-output:/audit-output
+    environment:
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+    command: /contracts

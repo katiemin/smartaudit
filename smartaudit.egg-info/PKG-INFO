@@ -1,0 +1,10 @@
+Metadata-Version: 2.4
+Name: smartaudit
+Version: 0.1.0
+Summary: AI-powered smart contract audit intelligence layer
+Requires-Python: >=3.11
+Requires-Dist: click>=8.1
+Requires-Dist: anthropic>=0.25
+Requires-Dist: slither-analyzer>=0.11
+Requires-Dist: pyyaml>=6.0
+Requires-Dist: pydantic>=2.0
